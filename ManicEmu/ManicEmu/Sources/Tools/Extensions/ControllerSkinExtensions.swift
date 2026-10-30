@@ -29,11 +29,26 @@ extension ControllerSkin.Traits {
     }
 }
 
+extension UIScreen {
+    /// The screen showing the app's window. On iPhone Duo `UIScreen.main` stays the outer screen
+    /// while the app runs on the inner one; on other devices this is `UIScreen.main`.
+    static var current: UIScreen { UIWindow.applicationWindow?.screen ?? UIScreen.main }
+}
+
+// DUO-DIAG (temporary, remove before PR): writes screen sizes to Documents/duo-diag.log
+func DuoDiag(_ message: String) {
+    let url = URL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0]).appendingPathComponent("duo-diag.log")
+    let line = "\(Date()) \(message)\n"
+    if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(Data(line.utf8)); try? h.close() }
+    else { try? Data(line.utf8).write(to: url) }
+}
+
 extension ControllerSkin {
     func getFrames(traits: ControllerSkin.Traits = ControllerSkin.Traits.defaults(for: UIWindow.applicationWindow ?? UIWindow(frame: .init(origin: .zero, size: R.Size.WindowSize))), scale: CGFloat = 1) -> (skinFrame: CGRect, mainGameViewFrame: CGRect, touchGameViewFrame: CGRect?)? {
         let traits = resolvedTraits(for: traits) ?? traits
         if let screens = self.screens(for: traits), let aspectRatio = self.aspectRatio(for: traits) {
-            var skinFrame = AVMakeRect(aspectRatio: aspectRatio, insideRect: UIScreen.main.bounds).rounded()
+            var skinFrame = AVMakeRect(aspectRatio: aspectRatio, insideRect: UIScreen.current.bounds).rounded()
+            DuoDiag("getFrames traits=\(traits.device.rawValue)/\(traits.displayType.rawValue)/\(traits.orientation.rawValue) main=\(UIScreen.main.bounds) current=\(UIScreen.current.bounds) window=\(UIWindow.applicationWindow?.bounds ?? .zero) screens=\(UIScreen.screens.count) skinFrame=\(skinFrame)")
             if scale != 1 {
                 skinFrame = skinFrame.applying(CGAffineTransform(scaleX: scale, y: scale))
             }
