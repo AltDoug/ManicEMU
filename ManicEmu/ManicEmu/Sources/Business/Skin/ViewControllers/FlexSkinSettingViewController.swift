@@ -152,7 +152,7 @@ class FlexSkinSettingViewController: BaseViewController {
          gameId: String? = nil,
          gameType: GameType) {
         self.skin = skin
-        self.traits = traits
+        self.traits = skin.controllerSkin?.resolvedTraits(for: traits) ?? traits
         self.images = images
         self.gameId = gameId
         self.gameType = gameType
@@ -250,11 +250,7 @@ class FlexSkinSettingViewController: BaseViewController {
                     var originalInfoData = Data()
                     try _ = archive.extract(originalInfoEntry) { originalInfoData.append($0) }
                     
-                    var resetInfoPath = [String]()
-                    resetInfoPath.append("representations")
-                    resetInfoPath.append(traits.device == .iphone ? "iphone" : "ipad")
-                    resetInfoPath.append(traits.displayType == .standard ? "standard" : "edgeToEdge")
-                    resetInfoPath.append(isLandscapeTraits ? "landscape" : "portrait")
+                    let resetInfoPath = representationKeyPath(for: traits, in: originalInfoData)
                     Log.debug("重置路径:\(resetInfoPath)")
                     
                     if let originalDataForCurrentTraits = try getValueFromJSON(originalInfoData, keyPath: resetInfoPath), let currentInfoEntry = archive["info.json"] {
@@ -382,11 +378,7 @@ class FlexSkinSettingViewController: BaseViewController {
                     }
                 }
                 
-                var infoPath = [String]()
-                infoPath.append("representations")
-                infoPath.append(traits.device == .iphone ? "iphone" : "ipad")
-                infoPath.append(traits.displayType == .standard ? "standard" : "edgeToEdge")
-                infoPath.append(isLandscapeTraits ? "landscape" : "portrait")
+                let infoPath = representationKeyPath(for: traits, in: infoData)
                 Log.debug("生成info.json的访问路径:\(infoPath)")
                 
                 //需要修改screens和item里面的touchScreen
@@ -541,6 +533,20 @@ class FlexSkinSettingViewController: BaseViewController {
         // 3. 转回Data
         let updatedData = try JSONSerialization.data(withJSONObject: jsonObject, options: [])
         return updatedData
+    }
+    
+    /// info.json key path of the representation being edited, e.g. representations/iphone/edgeToEdge/portrait.
+    /// Duo skins may name the inner/outer representations "innie"/"outie".
+    private func representationKeyPath(for traits: ControllerSkin.Traits, in infoData: Data) -> [String] {
+        let device = traits.device == .iphone ? "iphone" : "ipad"
+        var displayType = traits.displayType.rawValue
+        let aliases: [ControllerSkin.DisplayType: String] = [.inner: "innie", .outer: "outie"]
+        if let alias = aliases[traits.displayType],
+           (try? getValueFromJSON(infoData, keyPath: ["representations", device, displayType])) == nil,
+           (try? getValueFromJSON(infoData, keyPath: ["representations", device, alias])) != nil {
+            displayType = alias
+        }
+        return ["representations", device, displayType, isLandscapeTraits ? "landscape" : "portrait"]
     }
     
     private func getValueFromJSON(_ jsonData: Data, keyPath: [String]) throws -> Any? {
