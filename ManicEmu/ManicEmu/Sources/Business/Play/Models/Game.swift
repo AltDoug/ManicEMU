@@ -92,7 +92,7 @@ class Game: Object, ObjectUpdatable {
     ///用于iCloud同步删除
     @Persisted var isDeleted: Bool = false
     ///jit是否开启
-    @Persisted var jit: Bool = false
+    @Persisted var jit: Bool = true
     ///精确贴图
     @Persisted var accurateShaders: Bool = false
     ///是否搜索过封面
@@ -1745,4 +1745,17 @@ struct AchievementProgress: SmartCodable {
     var id: Int = 0
     var measuredProgress: String = ""
     var measuredPercent: CGFloat = 0
+}
+
+extension Game {
+    /// Local Duo build: turn JIT on once for games imported before it became the default.
+    static func enableJITForExistingGamesOnce() {
+        let key = "DuoJITDefaultApplied"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        let games = Database.realm.objects(Game.self).filter { !$0.jit && !$0.isDeleted && $0.supportJit }
+        if !games.isEmpty {
+            Game.change { _ in games.forEach { $0.jit = true } }
+        }
+        UserDefaults.standard.set(true, forKey: key)
+    }
 }
