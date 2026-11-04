@@ -162,14 +162,23 @@ class ShortcutButtonContainerView: UIView {
         guard let skinFrames = controllerSkin.getFrames(window: hostingWindow) else { return }
         let skinFrame = skinFrames.skinFrame
         let gameViewFrame = CGRect(origin: CGPoint(x: skinFrame.minX + skinFrames.mainGameViewFrame.minX, y: skinFrame.minY + skinFrames.mainGameViewFrame.minY), size: skinFrames.mainGameViewFrame.size)
-        let traits = ControllerSkin.Traits.defaults(for: hostingWindow)
+        let defaultTraits = ControllerSkin.Traits.defaults(for: hostingWindow)
+        // the Duo screens fall back to another representation when a skin has none for them (getFrames does the same)
+        let traits = controllerSkin.resolvedTraits(for: defaultTraits) ?? defaultTraits
         let skinAspectRatio = controllerSkin.aspectRatio(for: traits) ?? hostingWindow.bounds.size
         let scaleRatio = CGSize(width: skinFrame.width/skinAspectRatio.width, height: skinFrame.height/skinAspectRatio.height)
         let interfaceStyle = InterfaceStyle(gameType: game.gameType, isLandscape: traits.orientation == .landscape)
         let isSpecialConstraintsForDualScreen = (game.gameType == .ds || game.gameType == ._3ds) && (UIDevice.isStandardPhone || UIDevice.isEdgeToEdgePhone)
         let commonWidth = gameViewFrame.width - interfaceStyle.offsetX*scaleRatio.width*2
+        // Local Duo build: every single-screen skin keeps a black band under the picture for these icons.
+        let isDuoIconBand = UIDevice.isPhoneDuo && game.gameType != .ds && game.gameType != ._3ds
         self.snp.remakeConstraints { make in
-            if isSpecialConstraintsForDualScreen {
+            if isDuoIconBand {
+                make.top.equalToSuperview().offset(gameViewFrame.maxY + 2)
+                make.leading.equalToSuperview().offset(gameViewFrame.minX)
+                make.width.equalTo(gameViewFrame.width)
+                make.height.equalTo(R.Size.ItemHeightMicro)
+            } else if isSpecialConstraintsForDualScreen {
                 var touchscreenFrame = skinFrames.touchGameViewFrame ?? gameViewFrame
                 touchscreenFrame = CGRect(origin: CGPoint(x: skinFrame.minX + touchscreenFrame.minX, y: skinFrame.minY + touchscreenFrame.minY), size: touchscreenFrame.size)
                 if traits.orientation == .landscape {
@@ -200,7 +209,8 @@ class ShortcutButtonContainerView: UIView {
         let functionButtonCount = shortcuts.count
         for (index, shortcut) in shortcuts.enumerated() {
             let buttonContainerView = UIView()
-            let button = ASButtonView(.iconOnlyWithSmallSize(icon: shortcut.icon.updateColorsIfNeed(colors: [interfaceStyle.color], forceUpdate: true),
+            let iconColor = isDuoIconBand ? UIColor.white.withAlphaComponent(0.55) : interfaceStyle.color
+            let button = ASButtonView(.iconOnlyWithSmallSize(icon: shortcut.icon.updateColorsIfNeed(colors: [iconColor], forceUpdate: true),
                                                              background: .clear))
             button.didTapButton = { [weak self] in
                 guard let self, shortcut != .rewind else { return }
