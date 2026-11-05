@@ -93,7 +93,8 @@ class ShortcutButtonContainerView: UIView {
         }
         
         var color: UIColor {
-            if (gameType == .ds && (UIDevice.isPad || UIDevice.isPhoneDuo)) ||
+            // Local Duo build: DS/3DS icons sit on the black beside the touch screen (as on 2.0.1), so they stay light.
+            if (gameType == .ds && UIDevice.isPad) ||
                 gameType == .wii ||
                 gameType == .ngc ||
                 (gameType == .pce && !isLandscape) ||
@@ -101,7 +102,7 @@ class ShortcutButtonContainerView: UIView {
                 gameType == .wsc ||
                 gameType == .snes {
                 return .black.withAlphaComponent(0.25)
-            } else if gameType == ._3ds && (UIDevice.isPad || UIDevice.isPhoneDuo) {
+            } else if gameType == ._3ds && UIDevice.isPad {
                 return UIColor(hexString: "#222222")!
             } else {
                 return .white.withAlphaComponent(0.25)
@@ -109,7 +110,7 @@ class ShortcutButtonContainerView: UIView {
         }
         
         var dualScreenSize: CGSize {
-            if UIDevice.isStandardPhone || UIDevice.isEdgeToEdgePhone {
+            if UIDevice.isStandardPhone || UIDevice.isEdgeToEdgePhone || UIDevice.isPhoneDuo {
                 if gameType == .ds {
                     return CGSize(width: 35, height: isLandscape ? 110 : 113)
                 } else if gameType == ._3ds {
@@ -168,7 +169,9 @@ class ShortcutButtonContainerView: UIView {
         let skinAspectRatio = controllerSkin.aspectRatio(for: traits) ?? hostingWindow.bounds.size
         let scaleRatio = CGSize(width: skinFrame.width/skinAspectRatio.width, height: skinFrame.height/skinAspectRatio.height)
         let interfaceStyle = InterfaceStyle(gameType: game.gameType, isLandscape: traits.orientation == .landscape)
-        let isSpecialConstraintsForDualScreen = (game.gameType == .ds || game.gameType == ._3ds) && (UIDevice.isStandardPhone || UIDevice.isEdgeToEdgePhone)
+        // Local Duo build: our DS/3DS Duo skins keep 2.0.1's icon columns beside the touch screen (upstream's Duo row
+        // is placed for its own 3DS Duo skin and lands on our touch screen).
+        let isSpecialConstraintsForDualScreen = (game.gameType == .ds || game.gameType == ._3ds) && (UIDevice.isStandardPhone || UIDevice.isEdgeToEdgePhone || UIDevice.isPhoneDuo)
         let commonWidth = gameViewFrame.width - interfaceStyle.offsetX*scaleRatio.width*2
         // Local Duo build: every single-screen skin keeps a black band under the picture for these icons.
         let isDuoIconBand = UIDevice.isPhoneDuo && game.gameType != .ds && game.gameType != ._3ds
