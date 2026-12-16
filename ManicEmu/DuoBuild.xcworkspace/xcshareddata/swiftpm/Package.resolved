@@ -1,0 +1,655 @@
+{
+  "object": {
+    "pins": [
+      {
+        "package": "AttributedString",
+        "repositoryURL": "https://github.com/lixiang1994/AttributedString.git",
+        "state": {
+          "branch": null,
+          "revision": "d8a72a7e29e8699979b052b59659720087bc2ea0",
+          "version": "3.4.2"
+        }
+      },
+      {
+        "package": "BetterSegmentedControl",
+        "repositoryURL": "https://github.com/gmarm/BetterSegmentedControl.git",
+        "state": {
+          "branch": null,
+          "revision": "a2b2116761f71320cee7e69b4249863f0f372c71",
+          "version": "2.0.1"
+        }
+      },
+      {
+        "package": "BlankSlate",
+        "repositoryURL": "https://github.com/Daiuno/BlankSlate.git",
+        "state": {
+          "branch": "main",
+          "revision": "43e1f60d26a7f1610c88eb8ecfd51b4ebd2fd5bc",
+          "version": null
+        }
+      },
+      {
+        "package": "BlurUIKit",
+        "repositoryURL": "https://github.com/TimOliver/BlurUIKit.git",
+        "state": {
+          "branch": null,
+          "revision": "88bf16a9d38ec439026762eb2a0ce4250674ee83",
+          "version": "1.1.1"
+        }
+      },
+      {
+        "package": "BrightFutures",
+        "repositoryURL": "https://github.com/Thomvis/BrightFutures.git",
+        "state": {
+          "branch": null,
+          "revision": "fa66fa183dce7196d431244d0215748cd14c5758",
+          "version": "8.2.0"
+        }
+      },
+      {
+        "package": "ChromaColorPicker",
+        "repositoryURL": "https://github.com/Daiuno/ChromaColorPicker.git",
+        "state": {
+          "branch": "master",
+          "revision": "761352a9544e3be0d71a31e40a6a95998e0ca175",
+          "version": null
+        }
+      },
+      {
+        "package": "Closures",
+        "repositoryURL": "https://github.com/Daiuno/Closures.git",
+        "state": {
+          "branch": "master",
+          "revision": "753461ec512d78eb963fc024cd8d6ae793e27f04",
+          "version": null
+        }
+      },
+      {
+        "package": "CloudServiceKit",
+        "repositoryURL": "https://github.com/Daiuno/CloudServiceKit.git",
+        "state": {
+          "branch": "main",
+          "revision": "115586198a5282869327d20239bf308f32e59ba1",
+          "version": null
+        }
+      },
+      {
+        "package": "ColorfulX",
+        "repositoryURL": "https://github.com/Lakr233/ColorfulX.git",
+        "state": {
+          "branch": "main",
+          "revision": "91ae2f29e198fdeca718154f3ad7b0cfb509b044",
+          "version": null
+        }
+      },
+      {
+        "package": "ColorVector",
+        "repositoryURL": "https://github.com/Lakr233/ColorVector.git",
+        "state": {
+          "branch": null,
+          "revision": "0cd0169f1487d7371ee3fd7fe93f1e918fd93d00",
+          "version": "1.0.5"
+        }
+      },
+      {
+        "package": "ConfettiSwiftUI",
+        "repositoryURL": "https://github.com/simibac/ConfettiSwiftUI.git",
+        "state": {
+          "branch": null,
+          "revision": "9ae5bc2ce2149980884d4612321c3a266d6bf82c",
+          "version": null
+        }
+      },
+      {
+        "package": "Device",
+        "repositoryURL": "https://github.com/Ekhoo/Device.git",
+        "state": {
+          "branch": "master",
+          "revision": "71e601c9b2ad1ca413b69cdab52009f78625060f",
+          "version": null
+        }
+      },
+      {
+        "package": "DCLib",
+        "repositoryURL": "https://github.com/DenDmitriev/DominantColors.git",
+        "state": {
+          "branch": null,
+          "revision": "a05327d36092c47e9ddc77ce565eb35a5b4a4a6e",
+          "version": "1.2.2"
+        }
+      },
+      {
+        "package": "Erik",
+        "repositoryURL": "https://github.com/phimage/Erik.git",
+        "state": {
+          "branch": null,
+          "revision": "109a130e9cdb00789a43a7a625293eeb12d22989",
+          "version": "5.1.0"
+        }
+      },
+      {
+        "package": "FileKit",
+        "repositoryURL": "https://github.com/nvzqz/FileKit.git",
+        "state": {
+          "branch": null,
+          "revision": "9006d2888025fbe893c3c396327b2fe45a8c177b",
+          "version": "6.1.0"
+        }
+      },
+      {
+        "package": "Fireworks",
+        "repositoryURL": "https://github.com/Daiuno/fireworks.git",
+        "state": {
+          "branch": "master",
+          "revision": "e6dc2af5587662be191ab0ad438ae692dd3b8d02",
+          "version": null
+        }
+      },
+      {
+        "package": "FLEX",
+        "repositoryURL": "https://github.com/FLEXTool/FLEX.git",
+        "state": {
+          "branch": "master",
+          "revision": "d2ebc254062e16a252cdc40ce34119cfef7713fd",
+          "version": null
+        }
+      },
+      {
+        "package": "FluentDarkModeKit",
+        "repositoryURL": "https://github.com/Daiuno/FluentDarkModeKit.git",
+        "state": {
+          "branch": "master",
+          "revision": "3de631ffca1214069290577a86a95a01d6037a54",
+          "version": null
+        }
+      },
+      {
+        "package": "Fuse",
+        "repositoryURL": "https://github.com/krisk/fuse-swift.git",
+        "state": {
+          "branch": null,
+          "revision": "26ba868691b2d8b7bf2b1322951eb591be70ccca",
+          "version": "1.4.0"
+        }
+      },
+      {
+        "package": "GCDWebServer",
+        "repositoryURL": "https://github.com/Daiuno/GCDWebServer.git",
+        "state": {
+          "branch": "master",
+          "revision": "ae1c203debf02652a14796ec58320d31afeafe79",
+          "version": null
+        }
+      },
+      {
+        "package": "Haptica",
+        "repositoryURL": "https://github.com/efremidze/Haptica.git",
+        "state": {
+          "branch": null,
+          "revision": "8fbb3286d1fe525925aea9bd64b0defdd545db5a",
+          "version": "4.0.1"
+        }
+      },
+      {
+        "package": "HXPhotoPicker",
+        "repositoryURL": "https://github.com/Daiuno/HXPhotoPicker.git",
+        "state": {
+          "branch": "master",
+          "revision": "722de24e6bbe9c175e0abeaf2fe9375f243d2f87",
+          "version": null
+        }
+      },
+      {
+        "package": "IQKeyboardCore",
+        "repositoryURL": "https://github.com/hackiftekhar/IQKeyboardCore.git",
+        "state": {
+          "branch": null,
+          "revision": "4ece00fae7ddff664eb7b2c7d3b4b722bcdd438c",
+          "version": "1.0.9"
+        }
+      },
+      {
+        "package": "IQKeyboardManagerSwift",
+        "repositoryURL": "https://github.com/hackiftekhar/IQKeyboardManager.git",
+        "state": {
+          "branch": null,
+          "revision": "0972dd6eded87c930fb6ad36b3c5ecd620f06894",
+          "version": "8.0.3"
+        }
+      },
+      {
+        "package": "IQKeyboardNotification",
+        "repositoryURL": "https://github.com/hackiftekhar/IQKeyboardNotification.git",
+        "state": {
+          "branch": null,
+          "revision": "efa705d7200edd95b6e31e65e25171f7e897f995",
+          "version": "1.0.7"
+        }
+      },
+      {
+        "package": "IQKeyboardReturnManager",
+        "repositoryURL": "https://github.com/hackiftekhar/IQKeyboardReturnManager.git",
+        "state": {
+          "branch": null,
+          "revision": "495f694a6e62e431d776b4926a18fc26c62db317",
+          "version": "1.0.6"
+        }
+      },
+      {
+        "package": "IQKeyboardToolbar",
+        "repositoryURL": "https://github.com/hackiftekhar/IQKeyboardToolbar.git",
+        "state": {
+          "branch": null,
+          "revision": "81f444408e5ab5d9293c427f96f399ed444f1e95",
+          "version": "1.1.4"
+        }
+      },
+      {
+        "package": "IQKeyboardToolbarManager",
+        "repositoryURL": "https://github.com/hackiftekhar/IQKeyboardToolbarManager.git",
+        "state": {
+          "branch": null,
+          "revision": "9907fa3ef1f1aec26cb11ea752c96ef62359e251",
+          "version": "1.1.5"
+        }
+      },
+      {
+        "package": "IQTextInputViewNotification",
+        "repositoryURL": "https://github.com/hackiftekhar/IQTextInputViewNotification.git",
+        "state": {
+          "branch": null,
+          "revision": "723784a2197121bb76a940cc6d79fd2fa6c23f43",
+          "version": "1.0.9"
+        }
+      },
+      {
+        "package": "IQTextView",
+        "repositoryURL": "https://github.com/hackiftekhar/IQTextView.git",
+        "state": {
+          "branch": null,
+          "revision": "76f514eba5218bdf67659168ba227c77da5f75fe",
+          "version": "1.0.5"
+        }
+      },
+      {
+        "package": "JXBanner",
+        "repositoryURL": "https://github.com/Daiuno/JXBanner.git",
+        "state": {
+          "branch": "master",
+          "revision": "d9df7049a228f843a1e6ea9453c12415159398cc",
+          "version": null
+        }
+      },
+      {
+        "package": "JXPageControl",
+        "repositoryURL": "https://github.com/Daiuno/JXPageControl.git",
+        "state": {
+          "branch": "master",
+          "revision": "ab42dbff51fcefd94be5f175b9bf4abb03d95da9",
+          "version": null
+        }
+      },
+      {
+        "package": "Kanna",
+        "repositoryURL": "https://github.com/tid-kijyun/Kanna.git",
+        "state": {
+          "branch": null,
+          "revision": "41c3d28ea0eac07e4551b28def9de1ede702e739",
+          "version": "5.3.0"
+        }
+      },
+      {
+        "package": "KeyboardKit",
+        "repositoryURL": "https://github.com/Daiuno/KeyboardKit.git",
+        "state": {
+          "branch": "main",
+          "revision": "14bcebbe92a2b8ab8400c34c81d1aed0f42d9fdf",
+          "version": null
+        }
+      },
+      {
+        "package": "KeychainAccess",
+        "repositoryURL": "https://github.com/kishikawakatsumi/KeychainAccess.git",
+        "state": {
+          "branch": "master",
+          "revision": "e0c7eebc5a4465a3c4680764f26b7a61f567cdaf",
+          "version": null
+        }
+      },
+      {
+        "package": "Kingfisher",
+        "repositoryURL": "https://github.com/onevcat/Kingfisher.git",
+        "state": {
+          "branch": null,
+          "revision": "cf8be20d07654570554c8a8a4952bc8a5766a8b0",
+          "version": "8.9.0"
+        }
+      },
+      {
+        "package": "LookInside-Release",
+        "repositoryURL": "https://github.com/LookInsideApp/LookInside-Release.git",
+        "state": {
+          "branch": null,
+          "revision": "7c0852b80c379b5bb2f88d34dc25731330a99d33",
+          "version": "0.2.4"
+        }
+      },
+      {
+        "package": "MarqueeLabel",
+        "repositoryURL": "https://github.com/Daiuno/MarqueeLabel.git",
+        "state": {
+          "branch": "master",
+          "revision": "2dca83e552d5a769d1116c1636f67578ee3fb41c",
+          "version": null
+        }
+      },
+      {
+        "package": "MSDisplayLink",
+        "repositoryURL": "https://github.com/Lakr233/MSDisplayLink.git",
+        "state": {
+          "branch": null,
+          "revision": "1ba3e769b734e456317fa7e45321fa7f53eefb67",
+          "version": "2.1.0"
+        }
+      },
+      {
+        "package": "NVActivityIndicatorView",
+        "repositoryURL": "https://github.com/ninjaprox/NVActivityIndicatorView.git",
+        "state": {
+          "branch": null,
+          "revision": "121455c4e630fcb95aaefd7e4257b0c2e3cfe6d5",
+          "version": "5.2.0"
+        }
+      },
+      {
+        "package": "OAuthSwift",
+        "repositoryURL": "https://github.com/OAuthSwift/OAuthSwift",
+        "state": {
+          "branch": null,
+          "revision": "d85964b96dbce94df961f28b996187c835089903",
+          "version": "2.2.0"
+        }
+      },
+      {
+        "package": "Permission",
+        "repositoryURL": "https://github.com/Daiuno/Permission.git",
+        "state": {
+          "branch": "master",
+          "revision": "f8a53257000061980d45a619b8fae7c49b10bbc3",
+          "version": null
+        }
+      },
+      {
+        "package": "Rswift",
+        "repositoryURL": "https://github.com/mac-cain13/R.swift",
+        "state": {
+          "branch": null,
+          "revision": "a9abc6b0afe0fc4a5a71e1d7d2872143dff2d2f1",
+          "version": "7.8.0"
+        }
+      },
+      {
+        "package": "RealmDatabase",
+        "repositoryURL": "https://github.com/Daiuno/realm-core.git",
+        "state": {
+          "branch": "manicemu",
+          "revision": "51524f01d0a84c51fe09ab5808830e2f39093d57",
+          "version": null
+        }
+      },
+      {
+        "package": "Realm",
+        "repositoryURL": "https://github.com/Daiuno/realm-swift.git",
+        "state": {
+          "branch": "manicemu",
+          "revision": "e54251d0167a950de1f3747bc547930b8e9cdd04",
+          "version": null
+        }
+      },
+      {
+        "package": "Schedule",
+        "repositoryURL": "https://github.com/luoxiu/Schedule.git",
+        "state": {
+          "branch": null,
+          "revision": "e388fcab1d870f32c0359a414fda81b8e81b98c9",
+          "version": "2.1.1"
+        }
+      },
+      {
+        "package": "SFSafeSymbols",
+        "repositoryURL": "https://github.com/SFSafeSymbols/SFSafeSymbols.git",
+        "state": {
+          "branch": null,
+          "revision": "e01b3d4f861412f8dcee8d93c417d2c2b0cdfd77",
+          "version": "7.0.0"
+        }
+      },
+      {
+        "package": "ShowTouches",
+        "repositoryURL": "https://github.com/Cyberbeni/ShowTouches.git",
+        "state": {
+          "branch": "master",
+          "revision": "ca11972f297a23a152a459dabe4821f314cc9c75",
+          "version": null
+        }
+      },
+      {
+        "package": "SideMenu",
+        "repositoryURL": "https://github.com/jonkykong/SideMenu.git",
+        "state": {
+          "branch": null,
+          "revision": "8bd4fd128923cf5494fa726839af8afe12908ad9",
+          "version": "6.5.0"
+        }
+      },
+      {
+        "package": "SmartCodable",
+        "repositoryURL": "https://github.com/intsig171/SmartCodable.git",
+        "state": {
+          "branch": null,
+          "revision": "6283163c1a649a6bacd4bf259bec9180cc15bc69",
+          "version": "4.3.7"
+        }
+      },
+      {
+        "package": "SMBClient",
+        "repositoryURL": "https://github.com/Daiuno/SMBClient.git",
+        "state": {
+          "branch": "main",
+          "revision": "8e94e1c38baa0cb9d0c3c1bb89ed92979b009f4a",
+          "version": null
+        }
+      },
+      {
+        "package": "SnapKit",
+        "repositoryURL": "https://github.com/SnapKit/SnapKit.git",
+        "state": {
+          "branch": null,
+          "revision": "e27a338a03a5f388de759da63f9baf7988ed9e00",
+          "version": "6.0.0"
+        }
+      },
+      {
+        "package": "SpringInterpolation",
+        "repositoryURL": "https://github.com/Lakr233/SpringInterpolation.git",
+        "state": {
+          "branch": null,
+          "revision": "cdb556516daa9b43c16aae9436dd39e19ff930fd",
+          "version": "1.4.0"
+        }
+      },
+      {
+        "package": "SQLCipher",
+        "repositoryURL": "https://github.com/sqlcipher/SQLCipher.swift",
+        "state": {
+          "branch": null,
+          "revision": "07bf6bc2191a063d6f1e7c3b5f276a3fadfe36b7",
+          "version": "4.16.0"
+        }
+      },
+      {
+        "package": "SQLite.swift",
+        "repositoryURL": "https://github.com/stephencelis/SQLite.swift.git",
+        "state": {
+          "branch": null,
+          "revision": "964c300fb0736699ce945c9edb56ecd62eba27a3",
+          "version": "0.16.0"
+        }
+      },
+      {
+        "package": "SQLiteCipher",
+        "repositoryURL": "https://github.com/Daiuno/SQLiteCipher.git",
+        "state": {
+          "branch": "main",
+          "revision": "f6e03c8395ea6d017fab446243848522adf51270",
+          "version": null
+        }
+      },
+      {
+        "package": "swift-argument-parser",
+        "repositoryURL": "https://github.com/apple/swift-argument-parser",
+        "state": {
+          "branch": null,
+          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+          "version": "1.8.2"
+        }
+      },
+      {
+        "package": "Swifter",
+        "repositoryURL": "https://github.com/httpswift/swifter.git",
+        "state": {
+          "branch": null,
+          "revision": "9483a5d459b45c3ffd059f7b55f9638e268632fd",
+          "version": "1.5.0"
+        }
+      },
+      {
+        "package": "SwifterSwift",
+        "repositoryURL": "https://github.com/SwifterSwift/SwifterSwift.git",
+        "state": {
+          "branch": null,
+          "revision": "5d948a15446bddb6c367bc7e7100cfcbaa0e9b57",
+          "version": "8.0.0"
+        }
+      },
+      {
+        "package": "SDL",
+        "repositoryURL": "https://github.com/ctreffs/SwiftSDL2",
+        "state": {
+          "branch": null,
+          "revision": "df30583c88c8bb7bccaf8875f0ec4a39cb149fba",
+          "version": null
+        }
+      },
+      {
+        "package": "SwiftSoup",
+        "repositoryURL": "https://github.com/scinfu/SwiftSoup.git",
+        "state": {
+          "branch": null,
+          "revision": "bba848db50462894e7fc0891d018dfecad4ef11e",
+          "version": "2.8.7"
+        }
+      },
+      {
+        "package": "SWXMLHash",
+        "repositoryURL": "https://github.com/drmohundro/SWXMLHash.git",
+        "state": {
+          "branch": null,
+          "revision": "a853604c9e9a83ad9954c7e3d2a565273982471f",
+          "version": "7.0.2"
+        }
+      },
+      {
+        "package": "Tiercel",
+        "repositoryURL": "https://github.com/Danie1s/Tiercel.git",
+        "state": {
+          "branch": null,
+          "revision": "fdcadad35f3136d0b7677dec2b2c019074b852e3",
+          "version": "3.2.10"
+        }
+      },
+      {
+        "package": "UniversalDetector",
+        "repositoryURL": "https://github.com/Daiuno/UniversalDetector.git",
+        "state": {
+          "branch": "master",
+          "revision": "08dbaa487a89fe83396150735f2b94f3990d2f4a",
+          "version": null
+        }
+      },
+      {
+        "package": "Unrar",
+        "repositoryURL": "https://github.com/mtgto/Unrar.swift",
+        "state": {
+          "branch": null,
+          "revision": "7216007a38ac122dbdeae26cfdaf7f10775c868f",
+          "version": "0.5.4"
+        }
+      },
+      {
+        "package": "VisualEffectView",
+        "repositoryURL": "https://github.com/efremidze/VisualEffectView.git",
+        "state": {
+          "branch": null,
+          "revision": "d18895b4ad2506ebbed50dc1f193efb8ff44738c",
+          "version": "6.0.0"
+        }
+      },
+      {
+        "package": "WebDavKit",
+        "repositoryURL": "https://github.com/fanjiashu/WebDAVKitSwift.git",
+        "state": {
+          "branch": null,
+          "revision": "83c0ae88626c16b7ce8ef9eca1c4c291d12053f3",
+          "version": "1.59.0"
+        }
+      },
+      {
+        "package": "XCGLogger",
+        "repositoryURL": "https://github.com/DaveWoodCom/XCGLogger.git",
+        "state": {
+          "branch": null,
+          "revision": "4def3c1c772ca90ad5e7bfc8ac437c3b0b4276cf",
+          "version": "7.1.5"
+        }
+      },
+      {
+        "package": "XcodeEdit",
+        "repositoryURL": "https://github.com/tomlokhorst/XcodeEdit",
+        "state": {
+          "branch": null,
+          "revision": "0e550cdee72844b35431afc3a1e176042be6d0f0",
+          "version": "2.13.0"
+        }
+      },
+      {
+        "package": "ZipArchive",
+        "repositoryURL": "https://github.com/Daiuno/ZipArchive.git",
+        "state": {
+          "branch": "main",
+          "revision": "2f87fe48ff1bc7dbbe43c51a00014fa553128ab4",
+          "version": null
+        }
+      },
+      {
+        "package": "ZIPFoundation",
+        "repositoryURL": "https://github.com/Daiuno/ZIPFoundation.git",
+        "state": {
+          "branch": "development",
+          "revision": "adbce8c3127962d05260c05c0e0ff49394d943f7",
+          "version": null
+        }
+      },
+      {
+        "package": "zstd",
+        "repositoryURL": "https://github.com/facebook/zstd",
+        "state": {
+          "branch": null,
+          "revision": "5233c58e6ca0b1c4c6b353ad79649191ed195bdc",
+          "version": null
+        }
+      }
+    ]
+  },
+  "version": 1
+}

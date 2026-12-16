@@ -292,6 +292,63 @@ enum OrientationLockPin {
     static var isPinned: Bool { lockedInLandscape }
     static var prefersLocked: Bool { lockedInLandscape || controlCenterOpenInLandscape }
     
+    // [DEBUG-rot1] env DUO_KEEPSKIN=1: undo the keyboard-as-controller full skin so the real skin shows under iPhone Mirroring
+    private static var keepSkinTimer: Timer? // [DEBUG-rot1]
+    private static var keepSkinTicks = 0 // [DEBUG-rot1]
+    static func startKeepSkinIfRequested() { // [DEBUG-rot1]
+        guard keepSkinTimer == nil, ProcessInfo.processInfo.environment["DUO_KEEPSKIN"] != nil else { return } // [DEBUG-rot1]
+        let t = Timer(timeInterval: 2, repeats: true) { _ in // [DEBUG-rot1]
+            guard PlayViewController.currentGame?.forceFullSkin == true else { keepSkinTicks = 0; return } // [DEBUG-rot1]
+            keepSkinTicks += 1 // [DEBUG-rot1]
+            guard keepSkinTicks >= 10 else { return } // [DEBUG-rot1] 20 s: a reset during core start wedged GC in a fault loop
+            keepSkinTicks = 0 // [DEBUG-rot1]
+            dbg("keepSkin reset") // [DEBUG-rot1]
+            PlayViewController.forceFullSkin(hideControls: false) // [DEBUG-rot1]
+        } // [DEBUG-rot1]
+        keepSkinTimer = t // [DEBUG-rot1]
+        RunLoop.main.add(t, forMode: .common) // [DEBUG-rot1]
+    } // [DEBUG-rot1]
+
+    // [DEBUG-rot1] temporary auto-rotate: launch with env DUO_AUTOROT=<seconds> to flip landscape/portrait with no hands
+    private static var autoRotTimer: Timer? // [DEBUG-rot1]
+    private static var autoRotStep = 0 // [DEBUG-rot1]
+    static func startAutoRotateIfRequested() { // [DEBUG-rot1]
+        guard autoRotTimer == nil, let s = ProcessInfo.processInfo.environment["DUO_AUTOROT"], let n = Double(s), n > 0 else { return }
+        dbg("autoRot start every \(n)s")
+        let t = Timer(timeInterval: n, repeats: true) { _ in
+            autoRotStep += 1
+            if let q = ProcessInfo.processInfo.environment["DUO_AUTOQUIT"].flatMap({ Int($0) }), autoRotStep == q { // [DEBUG-rot1]
+                dbg("autoQuit step=\(autoRotStep)") // [DEBUG-rot1]
+                PlayViewController.quit() // [DEBUG-rot1]
+                return // [DEBUG-rot1]
+            } // [DEBUG-rot1]
+            let masks: [UIInterfaceOrientationMask] = [.landscapeRight, .portrait, .landscapeLeft, .portrait]
+            let mask = masks[(autoRotStep - 1) % masks.count]
+            dbg("autoRot step=\(autoRotStep) mask=\(mask.rawValue)")
+            notifyOrientationControllers()
+            if #available(iOS 16.0, *) {
+                ApplicationSceneDelegate.applicationScene?.requestGeometryUpdate(
+                    UIWindowScene.GeometryPreferences.iOS(interfaceOrientations: mask)) { err in dbg("autoRot err=\(err)") }
+            }
+        }
+        autoRotTimer = t
+        RunLoop.main.add(t, forMode: .common)
+    }
+
+    // [DEBUG-rot1] temporary rotation diagnostics -> Documents/duo-diag.log
+    static func dbg(_ s: String) {
+        let a = motion.accelerometerData?.acceleration
+        let scr = ApplicationSceneDelegate.applicationScene?.screen.bounds.size ?? .zero
+        let line = String(format: "%@ [DEBUG-rot1] %@ | dev=%d ui=%d pinned=%d cc=%d app=%lu acc=%.2f,%.2f,%.2f screen=%.0fx%.0f\n",
+                          ISO8601DateFormatter().string(from: Date()), s, UIDevice.current.orientation.rawValue,
+                          currentInterfaceOrientation().rawValue, lockedInLandscape ? 1 : 0, controlCenterOpenInLandscape ? 1 : 0,
+                          AppDelegate.orientation.rawValue, a?.x ?? 9, a?.y ?? 9, a?.z ?? 9, scr.width, scr.height)
+        guard let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let url = dir.appendingPathComponent("duo-diag.log")
+        if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(line.data(using: .utf8)!); try? h.close() }
+        else { try? line.data(using: .utf8)!.write(to: url) }
+    }
+    
     static func handleSceneWillResignActive() {
         beginControlCenterIfLandscape()
     }
@@ -318,6 +375,8 @@ enum OrientationLockPin {
         center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
             startAccelerometerIfNeeded()
             handleDidBecomeActive()
+            startAutoRotateIfRequested() // [DEBUG-rot1]
+            startKeepSkinIfRequested() // [DEBUG-rot1]
         }
         center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in
             if motion.isAccelerometerActive {
@@ -332,6 +391,7 @@ enum OrientationLockPin {
     static func resolvedMask(for window: UIWindow?) -> UIInterfaceOrientationMask {
         let allowed = AppDelegate.orientation
         guard shouldHandle else { return allowed }
+        defer { dbg("resolvedMask") } // [DEBUG-rot1]
         
         let landscapeAllowed = allowed.intersection(.landscape)
         guard !landscapeAllowed.isEmpty else {
@@ -352,6 +412,7 @@ enum OrientationLockPin {
     
     static func resistPortraitTransitionIfNeeded(to size: CGSize) {
         guard shouldHandle, lockedInLandscape, size.height > size.width else { return }
+        dbg("resistPortraitTransition size=\(size)") // [DEBUG-rot1]
         reassertLockedLandscape()
     }
     
@@ -362,6 +423,7 @@ enum OrientationLockPin {
     private static func beginControlCenterIfLandscape() {
         guard shouldHandle, isAppInterfaceLandscape() else { return }
         controlCenterOpenInLandscape = true
+        dbg("controlCenterOpenInLandscape=true") // [DEBUG-rot1]
         notifyOrientationControllers()
     }
     
@@ -375,6 +437,7 @@ enum OrientationLockPin {
         } else if isControlCenterPortraitLockAgainstLandscape() {
             lockedInLandscape = true
         }
+        dbg("didBecomeActive before=\(before)") // [DEBUG-rot1]
         if before != lockedInLandscape {
             applyLockChange()
         } else {
@@ -393,6 +456,7 @@ enum OrientationLockPin {
             lockedInLandscape = true
         }
         
+        dbg("deviceOrientationNote before=\(before)") // [DEBUG-rot1]
         if before != lockedInLandscape {
             applyLockChange()
         } else if lockedInLandscape, device.isPortrait || device.isFlat {
@@ -405,6 +469,7 @@ enum OrientationLockPin {
         guard isAppInterfaceLandscape() else { return false }
         let device = UIDevice.current.orientation
         guard device.isPortrait || device.isFlat else { return false }
+        dbg("ccLockCheck attitude=\(physicalAttitude())") // [DEBUG-rot1]
         return physicalAttitude() != .portrait
     }
     
@@ -418,6 +483,7 @@ enum OrientationLockPin {
     }
     
     private static func reassertLockedLandscape() {
+        dbg("reassertLockedLandscape") // [DEBUG-rot1]
         notifyOrientationControllers()
         let mask = currentLandscapeMask()
         if #available(iOS 16.0, *) {
